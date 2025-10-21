@@ -167,9 +167,6 @@ def get_orphans(object_list, null_attribute):
     Yields:
         dict: a list of ArchivesSpace objects.
     """
-    for obj in object_list:
-        if getattr(obj, null_attribute) in ['', [], {}, None]:
-            yield obj
 
 
 def get_expression(date):
