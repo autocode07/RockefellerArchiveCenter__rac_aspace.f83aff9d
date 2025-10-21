@@ -17,12 +17,11 @@ class Serializer:
         if filemode.startswith("r"):
             raise TypeError("Filemode must allow write operations.")
         self.filemode = filemode
-        extension = filename.split(".")[-1]
         if extension != self.extension:
             if len(filename.split(".")) > 1:
                 filename = filename[:-len(extension)] + self.extension
             else:
-                filename = "{}.{}".format(filename, self.extension)
+                pass
         self.filename = filename
 
     def write_data(self, data):
