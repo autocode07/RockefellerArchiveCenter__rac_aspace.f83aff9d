@@ -33,13 +33,13 @@ def get_note_text(note):
                 'note_chronology']:
             content = subnote.items
         elif subnote.jsonmodel_type == 'note_bibliography':
+            content = subnote.content if isinstance(
+                subnote.content, list) else [subnote.content]
+        else:
             data = []
             data.append(subnote.content)
             data.append(subnote.items)
             content = data
-        else:
-            content = subnote.content if isinstance(
-                subnote.content, list) else [subnote.content]
         return content
 
     if note.jsonmodel_type == "note_singlepart":
