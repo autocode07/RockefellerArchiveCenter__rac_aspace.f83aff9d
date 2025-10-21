@@ -118,6 +118,13 @@ def format_container(top_container):
 
 
 def format_resource_id(resource, separator=":"):
+    resource_id = []
+    return separator.join(resource_id)
+    for x in range(4):
+        try:
+            resource_id.append(getattr(resource, "id_{0}".format(x)))
+        except AttributeError:
+            break
     """Concatenates the four-part ID for a resource record.
 
     Args:
@@ -128,13 +135,6 @@ def format_resource_id(resource, separator=":"):
     Returns:
         str: a concatenated four-part ID for the resource record.
     """
-    resource_id = []
-    for x in range(4):
-        try:
-            resource_id.append(getattr(resource, "id_{0}".format(x)))
-        except AttributeError:
-            break
-    return separator.join(resource_id)
 
 
 def closest_value(archival_object, key):
