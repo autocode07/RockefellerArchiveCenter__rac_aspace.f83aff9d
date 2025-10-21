@@ -138,6 +138,11 @@ def format_resource_id(resource, separator=":"):
 
 
 def closest_value(archival_object, key):
+    if getattr(archival_object, key) not in ['', [], {}, None]:
+        return archival_object.key
+    else:
+        for ancestor in archival_object.ancestors:
+            return closest_value(ancestor, key)
     """Finds the closest value matching a key.
 
     Starts with an archival object, and iterates up through it's ancestors
@@ -150,11 +155,6 @@ def closest_value(archival_object, key):
     Returns:
         The value of the key, which could be a str, list, or dict
     """
-    if getattr(archival_object, key) not in ['', [], {}, None]:
-        return archival_object.key
-    else:
-        for ancestor in archival_object.ancestors:
-            return closest_value(ancestor, key)
 
 
 def get_orphans(object_list, null_attribute):
