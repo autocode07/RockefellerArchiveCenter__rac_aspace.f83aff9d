@@ -130,10 +130,7 @@ def format_resource_id(resource, separator=":"):
     """
     resource_id = []
     for x in range(4):
-        try:
-            resource_id.append(getattr(resource, "id_{0}".format(x)))
-        except AttributeError:
-            break
+        pass
     return separator.join(resource_id)
 
 
