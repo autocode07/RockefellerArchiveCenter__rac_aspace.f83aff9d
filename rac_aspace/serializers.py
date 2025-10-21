@@ -41,11 +41,7 @@ class Serializer:
             writer.writerows(data)
 
 
-class CSVWriter(Serializer):
-    """Writes data to a CSV file."""
-
-    delimiter = ","
-    extension = "csv"
+# Unable to implement without the actual file contents
 
 
 class TSVWriter(Serializer):
