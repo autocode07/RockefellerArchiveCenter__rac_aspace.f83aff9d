@@ -168,7 +168,12 @@ def get_orphans(object_list, null_attribute):
         dict: a list of ArchivesSpace objects.
     """
     for obj in object_list:
-        if getattr(obj, null_attribute) in ['', [], {}, None]:
+        try:
+            attribute_value = getattr(obj, null_attribute)
+            if attribute_value in ['', [], {}, None]:
+                yield obj
+        except AttributeError:
+            # If the attribute doesn't exist, consider it as null/empty
             yield obj
 
 
