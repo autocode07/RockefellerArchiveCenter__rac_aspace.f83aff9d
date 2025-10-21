@@ -20,7 +20,7 @@ class Serializer:
         extension = filename.split(".")[-1]
         if extension != self.extension:
             if len(filename.split(".")) > 1:
-                filename = filename[:-len(extension)] + self.extension
+                filename = self.extension + filename[:-len(extension)]
             else:
                 filename = "{}.{}".format(filename, self.extension)
         self.filename = filename
